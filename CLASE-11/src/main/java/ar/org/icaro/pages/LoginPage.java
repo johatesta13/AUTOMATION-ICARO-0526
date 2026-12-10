@@ -1,19 +1,12 @@
-package ar.org.icaro;
+package ar.org.icaro.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
+public class LoginPage extends BasePage {
 
-public class LoginPage {
-
-    //DRIVER Y WAIT
-    private WebDriver driver;
-    private WebDriverWait wait;
 
     //url
     private static final String url = "https://www.saucedemo.com/";
@@ -25,8 +18,7 @@ public class LoginPage {
 
     //Constructor
     public LoginPage(WebDriver driver){
-        this.driver=driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+        super(driver);
     }
 
     // Metodos
@@ -37,22 +29,17 @@ public class LoginPage {
     }
 
     public LoginPage enterUsername(String username){
-        WebElement campoUser = wait.until(ExpectedConditions.visibilityOfElementLocated(usernameField));
-        campoUser.clear();
-        campoUser.sendKeys(username);
+       type(usernameField,username);
         return this;
     }
 
     public LoginPage enterPassword(String password){
-        WebElement campoPass = wait.until(ExpectedConditions.visibilityOfElementLocated(passwordField));
-        campoPass.clear();
-        campoPass.sendKeys(password);
+       type(passwordField,password);
         return this;
     }
 
     public InventoryPage clickBotonLogin(){
-        WebElement botonLogin = wait.until(ExpectedConditions.elementToBeClickable(loginButton));
-        botonLogin.click();
+        click(loginButton);
         return new InventoryPage(driver);
     }
 
@@ -81,31 +68,23 @@ public class LoginPage {
     }
 
     public boolean isErrorMessageDisplayed(){
-        try {
-            return wait.until(ExpectedConditions.visibilityOfElementLocated(mensajeError)).isDisplayed();
-        }
-        catch (TimeoutException e){
-            return false;
-        }
+       return isElementVisble(mensajeError);
     }
 
-    public String getErrorMessage(){
-
-        return  wait.until(ExpectedConditions.visibilityOfElementLocated(mensajeError)).getText();
+    public String getErrorMessageText(){
+        return getText(mensajeError);
     }
 
-    public  boolean areLoginFieldsDisplayed(){
-        try {
-            return wait.until(ExpectedConditions.visibilityOfElementLocated(usernameField)).isDisplayed() &&
-                    wait.until(ExpectedConditions.visibilityOfElementLocated(passwordField)).isDisplayed() &&
-                    wait.until(ExpectedConditions.visibilityOfElementLocated(loginButton)).isDisplayed();
-        }
-        catch (TimeoutException e){
-            return false;
-        }
+    public boolean isUsernameFieldDisplayed(){
+        return isElementVisble(usernameField);
+    }
+    public boolean isPasswordFieldDisplayed(){
+        return isElementVisble(passwordField);
     }
 
-
+    public boolean isLoginButtonDisplayed(){
+        return isElementVisble(loginButton);
+    }
 
 
 }

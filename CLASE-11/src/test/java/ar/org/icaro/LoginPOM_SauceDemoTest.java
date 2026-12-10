@@ -1,19 +1,18 @@
 package ar.org.icaro;
 
+import ar.org.icaro.pages.InventoryPage;
+import ar.org.icaro.pages.LoginPage;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -55,7 +54,7 @@ public class LoginPOM_SauceDemoTest {
     @Test(priority = 1, description = "Validar Login")
     public void ValidarLogin(){
         InventoryPage inventoryPage = loginPage.LoginAs("standard_user","secret_sauce");
-        Assert.assertTrue(inventoryPage.isInventoryPage(),"Deberia estaer en la pagina principal (inventario)");
+        Assert.assertTrue(inventoryPage.IsOnInventoryPage(),"Deberia estaer en la pagina principal (inventario)");
         Assert.assertEquals(inventoryPage.GetTitle(),"Products","El titulo no es el esperado (Products)");
         System.out.println("Login exitoso, estamos en la pagina de inventario");
 
@@ -65,7 +64,7 @@ public class LoginPOM_SauceDemoTest {
     public void ValidarLoginFallido(){
         loginPage.loginExpectingError("standard_user","secret_sauce123");
         Assert.assertTrue(loginPage.isOnLoginPage(),"Deberia permanecer en la pagina de login");
-        Assert.assertEquals(loginPage.getErrorMessage(),
+        Assert.assertEquals(loginPage.getErrorMessageText(),
                 "Epic sadface: Username and password do not match any user in this service",
                 "El mensaje no es el esperado");
         System.out.println("Login fallido, estamos en la pagina de login y se muestra el mensaje de error esperado");
@@ -78,7 +77,7 @@ public class LoginPOM_SauceDemoTest {
     public void ValidarLoginUserBloqueado(){
         loginPage.loginExpectingError("locked_out_user","secret_sauce");
         Assert.assertTrue(loginPage.isOnLoginPage(),"Deberia permanecer en la pagina de login");
-        Assert.assertEquals(loginPage.getErrorMessage(),
+        Assert.assertEquals(loginPage.getErrorMessageText(),
                 "Epic sadface: Sorry, this user has been locked out.",
                 "El mensaje no es el esperado");
 

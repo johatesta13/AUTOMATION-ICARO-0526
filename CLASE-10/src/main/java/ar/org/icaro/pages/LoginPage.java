@@ -1,4 +1,4 @@
-package ar.org.icaro;
+package ar.org.icaro.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
